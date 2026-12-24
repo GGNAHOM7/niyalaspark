@@ -1,0 +1,6 @@
+{
+  "name": "NIYALA SPARK",
+  "description": "One spark can change everything. Creative idea generator, What If invention lab, daily challenges, and AI project planner by NIYALA Group.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

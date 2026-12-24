@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">NIYALA SPARK</string>
+    <string name="brand_attribution">Made by NIYALA Group</string>
+    <string name="brand_tagline">One spark can change everything.</string>
+    <string name="welcome_title">Welcome back, Spark Seeker.</string>
+    <string name="welcome_subtitle">You have the ideas. This is where they get a next step.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_idea_machine">Idea Machine</string>
+    <string name="nav_what_if">What If?</string>
+    <string name="nav_daily_spark">Daily Spark</string>
+    <string name="nav_idea_lab">Idea Lab</string>
+    <string name="nav_spark_creator">Spark Creator</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_membership">Membership</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_brand_logo">NIYALA SPARK logo</string>
+    <string name="cd_hero_banner">NIYALA SPARK glowing aurora banner</string>
+    <string name="cd_idea_machine_art">Crystalline optical prism refracting spark light</string>
+    <string name="cd_what_if_art">Two geometric forms merging with golden spark filaments</string>
+    <string name="cd_menu">Open navigation menu</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_favorite">Toggle favorite</string>
+    <string name="cd_edit">Edit idea</string>
+    <string name="cd_delete">Delete idea</string>
+    <string name="cd_copy">Copy idea</string>
+    <string name="cd_export_pdf">Export project plan as PDF</string>
+    <string name="membership_preview_notice">Manual monthly renewal via Payo (ETB Ethiopian bank transfer with receipt upload). Premium activates only after verified webhook approval — no automatic recurring billing.</string>
+</resources>

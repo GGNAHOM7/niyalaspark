@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, usage counters, membership tier, and achievement badges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "membershipTier": { "type": "string", "enum": ["FREE", "PREMIUM"], "description": "Selected membership tier preview." },
+        "themeMode": { "type": "string", "enum": ["DARK", "LIGHT", "OBSIDIAN_GOLD", "AURORA_EMBER"], "description": "Preferred UI theme mode." },
+        "dailyAiCount": { "type": "integer", "description": "AI generations used today." },
+        "dailyAiDate": { "type": "string", "description": "UTC date string YYYY-MM-DD for usage reset." },
+        "totalIdeasGenerated": { "type": "integer", "description": "Lifetime Idea Machine ideas generated." },
+        "totalWhatIfGenerated": { "type": "integer", "description": "Lifetime What If inventions generated." },
+        "totalPlansCreated": { "type": "integer", "description": "Lifetime Spark Creator plans generated." },
+        "completedChallengesCount": { "type": "integer", "description": "Lifetime Daily Spark challenges completed." },
+        "unlockedAchievements": { "type": "array", "description": "Bounded list of unlocked achievement IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "membershipTier",
+        "themeMode",
+        "dailyAiCount",
+        "dailyAiDate",
+        "totalIdeasGenerated",
+        "totalWhatIfGenerated",
+        "totalPlansCreated",
+        "completedChallengesCount",
+        "unlockedAchievements",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedIdea": {
+      "title": "SavedIdea",
+      "description": "A creative idea or What If invention saved in the user's Idea Lab.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Creative title." },
+        "description": { "type": "string", "description": "Detailed description." },
+        "category": { "type": "string", "description": "Idea category." },
+        "problemSolved": { "type": "string", "description": "Problem addressed by the idea." },
+        "targetUsers": { "type": "string", "description": "Audience who could use it." },
+        "howItWorks": { "type": "string", "description": "How the idea or invention works." },
+        "materials": { "type": "array", "description": "Materials or resources required." },
+        "firstSteps": { "type": "array", "description": "Initial steps to begin." },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"], "description": "Estimated difficulty." },
+        "improvements": { "type": "array", "description": "Possible future improvements." },
+        "collectionName": { "type": "string", "description": "User collection label." },
+        "favorite": { "type": "boolean", "description": "Whether the idea is favorited." },
+        "source": { "type": "string", "enum": ["IDEA_MACHINE", "WHAT_IF", "MANUAL"], "description": "Origin feature of the idea." },
+        "whatIfA": { "type": "string", "description": "Optional first concept for What If inventions." },
+        "whatIfB": { "type": "string", "description": "Optional second concept for What If inventions." },
+        "advantages": { "type": "array", "description": "Optional potential advantages for What If inventions." },
+        "limitations": { "type": "array", "description": "Optional possible limitations for What If inventions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "category",
+        "problemSolved",
+        "targetUsers",
+        "howItWorks",
+        "materials",
+        "firstSteps",
+        "difficulty",
+        "improvements",
+        "collectionName",
+        "favorite",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyChallengeRecord": {
+      "title": "DailyChallengeRecord",
+      "description": "A Daily Spark creative challenge and its completion status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "dateKey": { "type": "string", "description": "UTC date key YYYY-MM-DD." },
+        "title": { "type": "string", "description": "Challenge title." },
+        "instructions": { "type": "string", "description": "Challenge instructions." },
+        "category": { "type": "string", "description": "Challenge category." },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"], "description": "Challenge difficulty." },
+        "durationMinutes": { "type": "integer", "description": "Estimated duration in minutes." },
+        "completed": { "type": "boolean", "description": "Whether the challenge was completed." },
+        "reflection": { "type": "string", "description": "Optional user completion note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "title",
+        "instructions",
+        "category",
+        "difficulty",
+        "durationMinutes",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectPlan": {
+      "title": "ProjectPlan",
+      "description": "A detailed project plan generated by Spark Creator.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "ideaId": { "type": "string", "description": "Source idea document ID or empty string." },
+        "projectTitle": { "type": "string", "description": "Title of the project plan." },
+        "goal": { "type": "string", "description": "Primary project goal." },
+        "description": { "type": "string", "description": "Project overview description." },
+        "resources": { "type": "array", "description": "Required resources." },
+        "stages": { "type": "array", "description": "Development stages." },
+        "steps": { "type": "array", "description": "Step-by-step action plan." },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"], "description": "Estimated project difficulty." },
+        "potentialProblems": { "type": "array", "description": "Risks and challenges." },
+        "improvements": { "type": "array", "description": "Future improvement ideas." },
+        "finalSummary": { "type": "string", "description": "Final project summary." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "ideaId",
+        "projectTitle",
+        "goal",
+        "description",
+        "resources",
+        "stages",
+        "steps",
+        "difficulty",
+        "potentialProblems",
+        "improvements",
+        "finalSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Server-managed Payo ETB payment order and status record (read-only for owner).",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string", "description": "Internal transaction ID." },
+        "userId": { "type": "string", "description": "Firebase Auth UID of the purchaser." },
+        "userEmail": { "type": "string", "description": "Purchaser email for admin reference." },
+        "planId": { "type": "string", "description": "Plan identifier (premium_monthly)." },
+        "planName": { "type": "string", "description": "Human-readable plan label." },
+        "amount": { "type": "number", "description": "Expected ETB payment amount." },
+        "currency": { "type": "string", "enum": ["ETB"], "description": "ISO currency code." },
+        "durationDays": { "type": "integer", "description": "Membership days granted after approval." },
+        "provider": { "type": "string", "enum": ["PAYO", "LOCAL_DEMO"], "description": "Payment provider." },
+        "status": { "type": "string", "enum": ["INITIATING", "PENDING", "UNDER_REVIEW", "APPROVED", "REJECTED", "EXPIRED", "FAILED", "DEMO_ONLY"], "description": "Transaction lifecycle status." },
+        "payoOrderId": { "type": "string", "description": "Order ID returned by Payo." },
+        "checkoutUrl": { "type": "string", "description": "Hosted Payo checkout URL." },
+        "demoOnly": { "type": "boolean", "description": "True only for isolated local demo records." },
+        "createdAtMs": { "type": "integer", "description": "Creation epoch milliseconds." },
+        "updatedAtMs": { "type": "integer", "description": "Last update epoch milliseconds." },
+        "approvedAtMs": { "type": "integer", "description": "Approval epoch milliseconds." },
+        "expiresAtMs": { "type": "integer", "description": "Resulting subscription expiry epoch ms." }
+      },
+      "required": ["transactionId", "userId", "planId", "amount", "currency", "provider", "status", "createdAtMs", "updatedAtMs"]
+    },
+    "MembershipEntitlement": {
+      "title": "MembershipEntitlement",
+      "description": "Server-verified active Premium entitlement written only by trusted Payo webhook handler.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "tier": { "type": "string", "enum": ["FREE", "PREMIUM"], "description": "Verified tier." },
+        "status": { "type": "string", "enum": ["ACTIVE", "EXPIRED", "NONE"], "description": "Entitlement status." },
+        "planId": { "type": "string", "description": "Purchased plan ID." },
+        "provider": { "type": "string", "description": "Verification provider (PAYO)." },
+        "lastApprovedTransactionId": { "type": "string", "description": "Most recent approved tx ID." },
+        "lastPayoOrderId": { "type": "string", "description": "Most recent Payo order ID." },
+        "activatedAtMs": { "type": "integer", "description": "First activation timestamp ms." },
+        "renewedAtMs": { "type": "integer", "description": "Latest renewal timestamp ms." },
+        "expiresAtMs": { "type": "integer", "description": "Expiration timestamp ms." },
+        "updatedAtMs": { "type": "integer", "description": "Last update timestamp ms." }
+      },
+      "required": ["userId", "tier", "status", "expiresAtMs", "updatedAtMs"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile, preferences, usage counters, and membership preview status."
+    },
+    "/users/{userId}/ideas/{ideaId}": {
+      "schema": { "$ref": "#/entities/SavedIdea" },
+      "description": "Personal Idea Lab saved ideas and What If inventions."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/DailyChallengeRecord" },
+      "description": "Daily Spark creative challenges and completion history."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/ProjectPlan" },
+      "description": "Spark Creator AI-generated project plans."
+    },
+    "/payment_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Server-managed Payo transactions (owner read-only)."
+    },
+    "/membership_entitlements/{userId}": {
+      "schema": { "$ref": "#/entities/MembershipEntitlement" },
+      "description": "Server-verified membership entitlements (owner get-only)."
+    },
+    "/payment_audit_logs/{logId}": {
+      "description": "Server-only immutable payment audit trail."
+    }
+  }
+}
